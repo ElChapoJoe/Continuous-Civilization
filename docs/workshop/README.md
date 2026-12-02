@@ -32,4 +32,5 @@ Workshop item: [https://steamcommunity.com/sharedfiles/filedetails/?id=383877774
 - Bump `version` in `continuous-civ.modinfo` and add a `CHANGELOG.md` entry.
 - Update the main `README.md` first (it is the source of truth), then bring `description.txt` in line: same tagline, features, victory targets and limitations, in Steam's formatting codes and kept shorter.
 - Deploy, run `tools/workshop_placeholders.py`, then upload to the **same** Workshop item, with the changelog entry as the change note.
+  In the uploader (development tools, `SteamWorkshopUploader.exe`): click **Begin**, select the row of item 3838777743, then click the **Upload a new version** link that appears under the list. The **Upload...** button at the top always creates a new item (it did on 2026-12-01: duplicate item 3849407452). The update form loads the item's title, description, preview, visibility and tags; only the change note needs typing. A signed-out view of the item page may show "hidden" for a minute or two after the upload.
 - Subscribers get the update automatically; remind testers to start a new game.
