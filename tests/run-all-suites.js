@@ -3,7 +3,7 @@
 (function () {
   const suites = ["db", "gating", "resources", "civics", "personalAge", "modernRules", "greatPeopleCityStates", "narratives", "exRules",
     "distantLands", "modernTrees", "modernContent", "modernSystems", "parkLinks", "victories", "triumphs", "dedications",
-    "diplomacy", "worldAge", "civTrees", "ageScaling", "missingContent", "overbuild"];
+    "diplomacy", "worldAge", "civTrees", "ageScaling", "missingContent", "overbuild", "townPurchases"];
   const out = { pass: true, suites: {}, failing: {}, skipped: {} };
   for (const s of suites) {
     let r;

@@ -61,13 +61,3 @@ have 4 moves and 4 sight instead of 2; Tajiro is cheaper (30) and Hangshang dear
 identical to the base unit. The other lever, dropping the `UnitReplaces` row, would leave the civ both units after
 the tech. Low value: the civ is played from turn 1, as in vanilla's own Age.
 
-### AI town purchases before the tech
-`EFFECT_ADJUST_TOWN_CAN_PURCHASE_TAGGED_CONSTRUCTIBLES` (argument `ConstructibleTag`: CULTURE, MILITARY, SCIENCE,
-FOOD, GOLD, ...) lets a town buy every building of that tag, locked or not; `ui/cc-age-ui.js` blocks it for the local
-player only. Data fix in the style of `81-age-scaled-bonuses.sql`: per-Age copies of each tag (`CC_<TAG>_AQ/EX/MO` by
-the building's original Age), the original modifier switched to the Antiquity tag, and two copies for the Exploration
-and Modern tags switched on by personal Age. Used by leader traits (Augustus; owner = player, works like 81) and by
-town-focus projects (`ProjectModifiers`, COLLECTION_OWNER: owner = the city). Also in DLC civ traits (Carthage,
-England, Gaul, Joseon). Answered in game (2026-11-18, `tests/cc-probes.js` cityOwnerAge, and by hand): a personal-Age
-set used as the owner requirement of a city-owned modifier tests the city's player. `CC_TEST_CITY_OWNER_EX`, attached
-to all 6 civs' cities, was active only in the city of the player in Exploration. So the data fix can be built.

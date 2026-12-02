@@ -496,7 +496,10 @@
     r.checks.rocketNeedsSpaceProjects = { pass: !!rocket && !rocket.RequireCompletedLegacyPathType && pre.length === 3, pre };
     r.checks.notSingleAge = { pass: !Game.AgeProgressManager.isSingleAge };
     r.checks.cultureFixedTarget = { pass: vm.getCountdownVictoryDominanceScore(h("VICTORY_CULTURE_MODERN")) === 350 };
-    r.checks.economicFixedTarget = { pass: vm.getCountdownVictoryDominanceScore(h("VICTORY_ECONOMIC_MODERN")) === 8000 };
+    // Economic: 8000 on Online speed, scaled by the speed's cost (4-speed/economic-target-*.sql, 0.2.2).
+    const speedCost = GameInfo.GameSpeeds.lookup(Configuration.getGame().gameSpeedType)?.CostMultiplier ?? 50;
+    const econ = vm.getCountdownVictoryDominanceScore(h("VICTORY_ECONOMIC_MODERN")), econWant = Math.round(8000 * speedCost / 50 / 100) * 100;
+    r.checks.economicFixedTarget = { pass: econ === econWant, target: econ, expected: econWant };
     r.checks.militaryFixedTarget = { pass: vm.getCountdownVictoryDominanceScore(h("VICTORY_MILITARY_MODERN")) === 100 };
     // Culture points by Age (80-triumphs.sql): wonders by their Age's tag, celebrations by rows switched on in the
     // personal Age (game-wide rules, attached in games started on this version).
@@ -725,6 +728,29 @@
     r.checks.vanillaAgeTags = { pass: ex.includes("BUILDING_TAVERN") && ex.includes("BUILDING_UNIVERSITY") && mo.includes("BUILDING_MUSEUM")
       && mo.includes("BUILDING_FACTORY") && aq.length === 0 && !ex.some((b) => mo.includes(b)), ex: ex.length, mo: mo.length, aqTagged: aq };
     r.checks.dialogText = { pass: Locale.compose("LOC_CC_OVERBUILD_BODY", "A", "B") !== "LOC_CC_OVERBUILD_BODY" };
+    r.pass = Object.values(r.checks).every((c) => c.pass);
+    return r;
+  };
+  // Town purchases by personal Age (86-town-purchases.sql): every "towns may buy buildings of tag X" modifier names a
+  // per-Age tag, with Exploration and Modern copies (personal-Age owner condition) attached like the original.
+  CC.townPurchases = function () {
+    const r = { checks: {} };
+    const eff = new Set(A(GameInfo.DynamicModifiers).filter((d) => d.EffectType === "EFFECT_ADJUST_TOWN_CAN_PURCHASE_TAGGED_CONSTRUCTIBLES").map((d) => d.ModifierType));
+    const mods = A(GameInfo.Modifiers).filter((m) => eff.has(m.ModifierType));
+    const args = A(GameInfo.ModifierArguments);
+    const tagOf = (id) => args.find((a) => a.ModifierId === id && a.Name === "ConstructibleTag")?.Value;
+    const tags = A(GameInfo.TypeTags);
+    const later = new Set(tags.filter((t) => t.Tag === "CC_AGE_EXPLORATION" || t.Tag === "CC_AGE_MODERN").map((t) => t.Type));
+    const raw = mods.filter((m) => !/^CC_TP_/.test(tagOf(m.ModifierId) || "")
+      && tags.some((t) => t.Tag === tagOf(m.ModifierId) && later.has(t.Type))).map((m) => m.ModifierId + ":" + tagOf(m.ModifierId));
+    r.checks.noRawTags = { pass: raw.length === 0, raw };
+    const copies = mods.filter((m) => /^CC_TP_(EX|MO)_/.test(m.ModifierId));
+    r.checks.copies = { pass: copies.length > 0 && copies.every((m) => !!m.OwnerRequirementSetId), count: copies.length };
+    const trait = A(GameInfo.TraitModifiers).some((t) => t.ModifierId === "CC_TP_EX_AUGUSTUS_MOD_TOWN_CULTURE_BUILDING");
+    const attach = args.some((a) => a.Name === "ModifierId" && /CC_TP_EX_ATTACH_MILITARY_BUILDINGS_FROM_PROJECT/.test(a.Value || ""));
+    r.checks.attached = { pass: trait && attach, augustusTrait: trait, fortTownList: attach };
+    const moCulture = tags.filter((t) => t.Tag === "CC_TP_CULTURE_MO").map((t) => t.Type);
+    r.checks.splitTags = { pass: moCulture.length > 0 && moCulture.every((b) => tags.some((t) => t.Type === b && t.Tag === "CC_AGE_MODERN")), moCulture };
     r.pass = Object.values(r.checks).every((c) => c.pass);
     return r;
   };
