@@ -8,6 +8,7 @@ Saves from one beta version may not load in the next. Start a new game after upd
 
 ### Added
 - The other nine Exploration and Modern wonders from DLC civilization packs, if you own the pack: Thanh Hue (Dai Viet), Globe Theatre (England), Buseoksa (Goryeo), Reykholt (Iceland), Himeji Castle (Sengoku Japan), Havana Harbor (Pirate Republic), Hwaseong (Joseon), Sultanahmet Camii (Ottomans) and Eram Garden (Qajar), each unlocked for everyone by its vanilla tech or civic. The same files bring those civilizations' unique buildings and improvements (for example the Ottoman Camii and Hammam), unlocked as in vanilla by the civ's own civic tree. Havana Harbor's Treasure Fleet effect is left out until Treasure Fleets are in. Not yet tested in game.
+- A free Fleet Commander in your capital when you enter your own Exploration Age, as every civilization gets one at vanilla's Exploration transition (the Ottomans get their Ottru). Without it the AI never built Fleet, Squadron or Carrier Commanders: it uses the one it's given but doesn't build its own. A capital with no water next to it gets none. Tested in game: one commander per player, none extra at later techs or after loading a save, and every AI had Fleet Commanders by turn 172 (none without this change). Only in games started on this version.
 
 ### Fixed
 - A civilization-pack wonder could end up unlocked only for its own civilization (through that civ's civic tree) instead of for everyone at its tech or civic.

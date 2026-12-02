@@ -4,6 +4,7 @@
 -- once that player is "in Exploration" (70-personal-age.sql: any Exploration root tech researched).
 -- Definitions come from the imported Exploration civilizations-common-gameeffects.xml and tech gameeffects.
 -- Left out: Age-transition "advanced start" bonuses, free ship and advanced-start GDP (they reward entering a new Age).
+-- Kept from the transition: the Fleet Commander every player gets (CC_EX_FREE_FLEET_COMMANDER below).
 -- Phase 3: as in vanilla, where a civ loses its Exploration trait at the Modern transition, most rules end once the
 -- player is in their personal Modern Age (EndsAtModern = 1); 74-modern-rules.sql attaches the Modern ones.
 
@@ -47,6 +48,22 @@ INSERT INTO Modifiers (ModifierId, ModifierType)
   SELECT 'CC_EX_SETTLEMENT_CAP', ModifierType FROM Modifiers WHERE ModifierId = 'TRAIT_INITIAL_SETTLEMENT_CAP';
 INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
   ('CC_EX_SETTLEMENT_CAP', 'Amount', '8'), ('CC_EX_SETTLEMENT_CAP', 'Minimum', 'true');
+
+-- Free Fleet Commander. At the Exploration transition vanilla respawns every player's armies and gives each a Fleet
+-- Commander in a coastal city (age-transition.xml, RESPAWN_TYPE_COASTAL). It is part of the transition, not a
+-- reward: the AI's naval teams take the commander they are given but never ask for one (ai-exploration.xml), so
+-- without it no AI built a Fleet, Squadron or Carrier Commander in 400-turn games. Here each player gets one in the
+-- capital, once, when entering their personal Exploration (pattern: vanilla's Discipline commander,
+-- MOD_DISCIPLINE_FREE_COMMANDER). AllowUniqueOverride: civs with a unique Fleet Commander (Ottru) get theirs.
+INSERT OR IGNORE INTO Types (Type, Kind) VALUES ('CC_MODTYPE_CAPITAL_GRANT_UNIT', 'KIND_MODIFIER');
+INSERT OR IGNORE INTO DynamicModifiers (ModifierType, CollectionType, EffectType)
+  VALUES ('CC_MODTYPE_CAPITAL_GRANT_UNIT', 'COLLECTION_PLAYER_CAPITAL_CITY', 'EFFECT_CITY_GRANT_UNIT');
+INSERT INTO Modifiers (ModifierId, ModifierType, Permanent, RunOnce)
+  VALUES ('CC_EX_FREE_FLEET_COMMANDER', 'CC_MODTYPE_CAPITAL_GRANT_UNIT', 1, 1);
+INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
+  ('CC_EX_FREE_FLEET_COMMANDER', 'UnitType', 'UNIT_FLEET_COMMANDER'), ('CC_EX_FREE_FLEET_COMMANDER', 'Amount', '1'),
+  ('CC_EX_FREE_FLEET_COMMANDER', 'AllowUniqueOverride', 'true');
+INSERT INTO cc_exploration_rules (ModifierId, EndsAtModern) VALUES ('CC_EX_FREE_FLEET_COMMANDER', 0);
 
 -- Values vanilla keeps in the global Ages table (base-standard/data/ages.xml), raised per player instead (audit #5,
 -- #6). They stay through Modern (EndsAtModern = 0); 74-modern-rules.sql adds Modern's step on top.
