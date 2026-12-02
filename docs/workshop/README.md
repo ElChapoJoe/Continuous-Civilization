@@ -16,6 +16,7 @@ Workshop item: [https://steamcommunity.com/sharedfiles/filedetails/?id=383877774
 | Change note (first upload) | `0.1.0-beta: first public beta.` |
 | Change note (0.2.0) | `0.2.0-beta: World Age (costs rise for everyone together), Test of Time and every civilization's own civic tree, Triumphs and Dedications from all Ages, overbuilding, Military victory, Culture target 350 and Economic 8,000. Start a new game. Full list: github.com/ElChapoJoe/Continuous-Civilization/blob/main/CHANGELOG.md` |
 | Change note (0.2.1) | `0.2.1-beta: fixes "Content Configuration Validation Failed" with the Ottomans DLC (BUILDING_CAMII); games with DLC or mod combinations never tested now start instead of failing; files reorganized, no gameplay change. Start a new game. Full list: github.com/ElChapoJoe/Continuous-Civilization/blob/main/CHANGELOG.md` |
+| Change note (0.2.2) | `0.2.2-beta: Fleet, Squadron and Carrier Commanders can be built again; the Economic victory target now follows the game speed (16,000 on Standard, 24,000 on Epic); a new-Age banner when you reach your own Exploration or Modern. Start a new game. Full list: github.com/ElChapoJoe/Continuous-Civilization/blob/main/CHANGELOG.md` |
 
 ## First upload
 1. In Steam, open **Library**, switch the filter to **Tools**, and install **Sid Meier's Civilization VII Development Tools**.
@@ -31,4 +32,5 @@ Workshop item: [https://steamcommunity.com/sharedfiles/filedetails/?id=383877774
 - Bump `version` in `continuous-civ.modinfo` and add a `CHANGELOG.md` entry.
 - Update the main `README.md` first (it is the source of truth), then bring `description.txt` in line: same tagline, features, victory targets and limitations, in Steam's formatting codes and kept shorter.
 - Deploy, run `tools/workshop_placeholders.py`, then upload to the **same** Workshop item, with the changelog entry as the change note.
+  In the uploader (development tools, `SteamWorkshopUploader.exe`): click **Begin**, select the row of item 3838777743, then click the **Upload a new version** link that appears under the list. The **Upload...** button at the top always creates a new item (it did on 2026-12-01: duplicate item 3849407452). The update form loads the item's title, description, preview, visibility and tags; only the change note needs typing. A signed-out view of the item page may show "hidden" for a minute or two after the upload.
 - Subscribers get the update automatically; remind testers to start a new game.
