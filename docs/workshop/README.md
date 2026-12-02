@@ -16,6 +16,7 @@ Workshop item: [https://steamcommunity.com/sharedfiles/filedetails/?id=383877774
 | Change note (first upload) | `0.1.0-beta: first public beta.` |
 | Change note (0.2.0) | `0.2.0-beta: World Age (costs rise for everyone together), Test of Time and every civilization's own civic tree, Triumphs and Dedications from all Ages, overbuilding, Military victory, Culture target 350 and Economic 8,000. Start a new game. Full list: github.com/ElChapoJoe/Continuous-Civilization/blob/main/CHANGELOG.md` |
 | Change note (0.2.1) | `0.2.1-beta: fixes "Content Configuration Validation Failed" with the Ottomans DLC (BUILDING_CAMII); games with DLC or mod combinations never tested now start instead of failing; files reorganized, no gameplay change. Start a new game. Full list: github.com/ElChapoJoe/Continuous-Civilization/blob/main/CHANGELOG.md` |
+| Change note (0.2.2) | `0.2.2-beta: Fleet, Squadron and Carrier Commanders can be built again; the Economic victory target now follows the game speed (16,000 on Standard, 24,000 on Epic); a new-Age banner when you reach your own Exploration or Modern. Start a new game. Full list: github.com/ElChapoJoe/Continuous-Civilization/blob/main/CHANGELOG.md` |
 
 ## First upload
 1. In Steam, open **Library**, switch the filter to **Tools**, and install **Sid Meier's Civilization VII Development Tools**.
