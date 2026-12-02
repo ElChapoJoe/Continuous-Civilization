@@ -491,7 +491,10 @@
     r.checks.rocketNeedsSpaceProjects = { pass: !!rocket && !rocket.RequireCompletedLegacyPathType && pre.length === 3, pre };
     r.checks.notSingleAge = { pass: !Game.AgeProgressManager.isSingleAge };
     r.checks.cultureFixedTarget = { pass: vm.getCountdownVictoryDominanceScore(h("VICTORY_CULTURE_MODERN")) === 350 };
-    r.checks.economicFixedTarget = { pass: vm.getCountdownVictoryDominanceScore(h("VICTORY_ECONOMIC_MODERN")) === 8000 };
+    // Economic: 8000 on Online speed, scaled by the speed's cost (4-speed/economic-target-*.sql, 0.2.2).
+    const speedCost = GameInfo.GameSpeeds.lookup(Configuration.getGame().gameSpeedType)?.CostMultiplier ?? 50;
+    const econ = vm.getCountdownVictoryDominanceScore(h("VICTORY_ECONOMIC_MODERN")), econWant = Math.round(8000 * speedCost / 50 / 100) * 100;
+    r.checks.economicFixedTarget = { pass: econ === econWant, target: econ, expected: econWant };
     r.checks.militaryFixedTarget = { pass: vm.getCountdownVictoryDominanceScore(h("VICTORY_MILITARY_MODERN")) === 100 };
     // Culture points by Age (80-triumphs.sql): wonders by their Age's tag, celebrations by rows switched on in the
     // personal Age (game-wide rules, attached in games started on this version).
