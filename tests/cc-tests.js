@@ -726,6 +726,29 @@
     r.pass = Object.values(r.checks).every((c) => c.pass);
     return r;
   };
+  // Town purchases by personal Age (86-town-purchases.sql): every "towns may buy buildings of tag X" modifier names a
+  // per-Age tag, with Exploration and Modern copies (personal-Age owner condition) attached like the original.
+  CC.townPurchases = function () {
+    const r = { checks: {} };
+    const eff = new Set(A(GameInfo.DynamicModifiers).filter((d) => d.EffectType === "EFFECT_ADJUST_TOWN_CAN_PURCHASE_TAGGED_CONSTRUCTIBLES").map((d) => d.ModifierType));
+    const mods = A(GameInfo.Modifiers).filter((m) => eff.has(m.ModifierType));
+    const args = A(GameInfo.ModifierArguments);
+    const tagOf = (id) => args.find((a) => a.ModifierId === id && a.Name === "ConstructibleTag")?.Value;
+    const tags = A(GameInfo.TypeTags);
+    const later = new Set(tags.filter((t) => t.Tag === "CC_AGE_EXPLORATION" || t.Tag === "CC_AGE_MODERN").map((t) => t.Type));
+    const raw = mods.filter((m) => !/^CC_TP_/.test(tagOf(m.ModifierId) || "")
+      && tags.some((t) => t.Tag === tagOf(m.ModifierId) && later.has(t.Type))).map((m) => m.ModifierId + ":" + tagOf(m.ModifierId));
+    r.checks.noRawTags = { pass: raw.length === 0, raw };
+    const copies = mods.filter((m) => /^CC_TP_(EX|MO)_/.test(m.ModifierId));
+    r.checks.copies = { pass: copies.length > 0 && copies.every((m) => !!m.OwnerRequirementSetId), count: copies.length };
+    const trait = A(GameInfo.TraitModifiers).some((t) => t.ModifierId === "CC_TP_EX_AUGUSTUS_MOD_TOWN_CULTURE_BUILDING");
+    const attach = args.some((a) => a.Name === "ModifierId" && /CC_TP_EX_ATTACH_MILITARY_BUILDINGS_FROM_PROJECT/.test(a.Value || ""));
+    r.checks.attached = { pass: trait && attach, augustusTrait: trait, fortTownList: attach };
+    const moCulture = tags.filter((t) => t.Tag === "CC_TP_CULTURE_MO").map((t) => t.Type);
+    r.checks.splitTags = { pass: moCulture.length > 0 && moCulture.every((b) => tags.some((t) => t.Type === b && t.Tag === "CC_AGE_MODERN")), moCulture };
+    r.pass = Object.values(r.checks).every((c) => c.pass);
+    return r;
+  };
   CC.missingContent = function () {
     const r = { checks: {} };
     // Wonder -> the tech or civic that unlocks it for everyone (vanilla's general unlock, data/3-merge/30-buildings.sql).

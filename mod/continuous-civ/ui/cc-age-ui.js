@@ -117,8 +117,9 @@ try {
 // before its tech or civic: the answer is Locked, with the missing unlock named, but Success. Vanilla has this within
 // one Age; here every Age's buildings are loaded, so a town could buy Modern buildings in Antiquity (seen: an Opera
 // House before Urbanization). The engine has no per-player block, so the purchase screen and the purchase request
-// treat a locked building as not purchasable, for the local player. The AI is not affected. Same issue in the
-// Continuous Ages mod (U-TOWN-PURCHASE).
+// treat a locked building as not purchasable, for the local player. For every player, data/3-merge/86-town-purchases.sql
+// limits these purchases to buildings of the owner's personal Age or earlier (vanilla's rule within an Age); this
+// stricter local check stays. Same issue in the Continuous Ages mod (U-TOWN-PURCHASE).
 try {
   const cc = Game.CityCommands;
   if (!cc.__ccAgeUi) {

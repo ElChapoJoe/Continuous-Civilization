@@ -645,6 +645,7 @@
 					<Item>data/3-merge/82-dedication-cards.sql</Item>
 					<Item>data/3-merge/83-dedications.sql</Item>
 					<Item>data/3-merge/84-civ-trees.sql</Item>
+					<Item>data/3-merge/86-town-purchases.sql</Item>
 					<Item>data/3-merge/90-prune-dangling.sql</Item>
 					<Item>data/3-merge/95-prune-dangling-fk.sql</Item>
 					<Item>data/3-merge/99-cleanup.sql</Item>

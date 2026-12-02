@@ -11,6 +11,7 @@ Saves from one beta version may not load in the next. Start a new game after upd
 
 ### Fixed
 - A civilization-pack wonder could end up unlocked only for its own civilization (through that civ's civic tree) instead of for everyone at its tech or civic.
+- AI civilizations could buy later-Age buildings in their towns from the start: a town with a building-purchase ability (Augustus's Culture buildings, the Factory and Fort Town focuses, the Carthage, England, Gaul and Joseon abilities) could buy every building of that kind, from every Age, before its tech or civic. Now a town can buy only buildings of its owner's personal Age or earlier, for every player, as vanilla allows within an Age. Your own purchase screen keeps blocking buildings you haven't unlocked yet. Tested in game: an Augustus town could buy Antiquity Culture buildings, Exploration ones only after Cartography and Modern ones (Museum, Opera House) only after Academics.
 
 ## 0.2.2-beta (24) - Commanders, Economic target by game speed, new-Age banner
 
