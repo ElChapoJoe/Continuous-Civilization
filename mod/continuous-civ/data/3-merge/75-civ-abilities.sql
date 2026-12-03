@@ -538,3 +538,20 @@ INSERT OR IGNORE INTO TraitModifiers (TraitType, ModifierId) SELECT TraitType, C
 DROP TABLE cc_ab_moves;
 DROP TABLE cc_ab_patterns;
 DROP TABLE cc_civ_ability_rows;
+
+-- ---------------------------------------------------------------------------------------------------------------
+-- Mexico's government (Revolución) by personal Age. Vanilla gives GOVERNMENT_REVOLUCION one passive per Age
+-- (governments.xml of each Age): +2 / +4 / +6 Happiness per slotted tradition in every city. All three Ages' rows
+-- are merged here, so a Modern Mexico had +12 per tradition per city (2+4+6; seen in balance runs: Mexico's
+-- Happiness 600-1,000 against a median near 60). Each passive now needs its personal Age, like the ability copies
+-- above: Antiquity's until the personal Exploration, Exploration's until the personal Modern, then Modern's.
+DROP TABLE IF EXISTS cc_gov_age_rows;
+CREATE TABLE cc_gov_age_rows (ModifierId TEXT PRIMARY KEY, Pattern TEXT NOT NULL);
+INSERT INTO cc_gov_age_rows VALUES
+  ('MOD_REVOLUCION_AQ_PASSIVE_HAPPINESS', 'AQ'),
+  ('MOD_REVOLUCION_EX_PASSIVE_HAPPINESS', 'EX'),
+  ('MOD_REVOLUCION_MO_PASSIVE_HAPPINESS', 'MO');
+-- Only modifiers that exist and have no owner condition of their own (vanilla's have none).
+UPDATE Modifiers SET OwnerRequirementSetId = (SELECT 'CC_REQSET_ABAGE_' || g.Pattern FROM cc_gov_age_rows g WHERE g.ModifierId = Modifiers.ModifierId)
+  WHERE ModifierId IN (SELECT ModifierId FROM cc_gov_age_rows) AND OwnerRequirementSetId IS NULL;
+DROP TABLE cc_gov_age_rows;
