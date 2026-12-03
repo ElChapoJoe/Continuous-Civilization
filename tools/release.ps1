@@ -35,7 +35,7 @@ else {
 
 # 3. Workshop change note and tag
 $short = if ($version) { $version -replace '-beta$', '' } else { "?" }
-$note = Select-String -Path docs\workshop\README.md -Pattern ("^\| Change note \(" + [regex]::Escape($short) + "\) \| ``(.+)`` \|") | Select-Object -First 1
+$note = Select-String -Path docs\workshop\README.md -Encoding UTF8 -Pattern ("^\| Change note \(" + [regex]::Escape($short) + "\) \| ``(.+)`` \|") | Select-Object -First 1
 if ($note) { Ok "Workshop change note for $short in docs/workshop/README.md" }
 else { Bad "no 'Change note ($short)' row in docs/workshop/README.md (the text pasted into the uploader)" }
 $tag = "v$version"
@@ -64,12 +64,12 @@ if (-not $Publish) { "`nAfter the upload: run again with -Publish to push the ta
 
 # 6. Publish: push the tag, GitHub pre-release with the CHANGELOG entry as notes
 "`nPublish"
-$lines = Get-Content CHANGELOG.md
+$lines = Get-Content CHANGELOG.md -Encoding UTF8   # UTF-8 explicitly: Windows PowerShell's default garbles accents (0.2.3 notes)
 $start = ($lines | Select-String -Pattern ('^## ' + [regex]::Escape($version) + ' ') | Select-Object -First 1).LineNumber
 $end = ($lines | Select-Object -Skip $start | Select-String -Pattern '^## ' | Select-Object -First 1).LineNumber
 $body = ($lines[$start..($start + $(if ($end) { $end - 2 } else { $lines.Count }))] -join "`n").Trim()
 $notes = Join-Path $env:TEMP "cc-release-notes.md"
-Set-Content -Path $notes -Value $body -Encoding utf8
+[IO.File]::WriteAllText($notes, $body, (New-Object Text.UTF8Encoding $false))   # no BOM: gh would post it as part of the notes
 git push origin $tag
 if ($LASTEXITCODE) { throw "tag push failed" }
 gh release create $tag --title "Continuous Civilization $version" --prerelease --notes-file $notes
