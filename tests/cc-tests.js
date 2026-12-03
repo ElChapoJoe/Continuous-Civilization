@@ -449,6 +449,10 @@
     const rules = ["GOVERNMENT_FEUDAL_MONARCHY_SWITCH", "GOVERNMENT_PLUTOCRACY_SWITCH", "GOVERNMENT_THEOCRACY_SWITCH",
       "GOVERNMENT_FEUDAL_MONARCHY_REVERT", "GOVERNMENT_AUTHORITARIANISM_REVERT"].map((x) => "CC_AI_GOVRULE_" + x);
     r.checks.aiRules = { pass: rules.every((x) => gm.includes(x)), missing: rules.filter((x) => !gm.includes(x)) };
+    // Revolución (Mexico) has one passive per Age; each needs its personal Age so they don't stack (75-civ-abilities.sql).
+    const rev = { AQ: "MOD_REVOLUCION_AQ_PASSIVE_HAPPINESS", EX: "MOD_REVOLUCION_EX_PASSIVE_HAPPINESS", MO: "MOD_REVOLUCION_MO_PASSIVE_HAPPINESS" };
+    const revSets = Object.fromEntries(Object.entries(rev).map(([k, id]) => [k, GameInfo.Modifiers.lookup(id)?.OwnerRequirementSetId ?? null]));
+    r.checks.revolucionByPersonalAge = { pass: Object.entries(revSets).every(([k, s]) => s === "CC_REQSET_ABAGE_" + k && !!GameInfo.RequirementSets.lookup(s)), sets: revSets };
     const gp = A(GameInfo.GreatPersonIndividuals);
     r.checks.greatPeopleOneAge = { pass: !gp.some((g) => g.AgeType && g.AgeType !== "AGE_ANTIQUITY"), total: gp.length };
     r.checks.storiesOneAge = { pass: !A(GameInfo.NarrativeStories).some((n) => n.Age === "AGE_MODERN" || n.Age === "AGE_EXPLORATION") };
