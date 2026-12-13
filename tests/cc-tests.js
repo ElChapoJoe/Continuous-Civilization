@@ -267,8 +267,9 @@
     const capArg = (id) => A(GameInfo.ModifierArguments).find((a) => a.ModifierId === id && a.Name === "Amount")?.Value;
     r.checks.settlementCaps = { pass: capArg("CC_EX_SETTLEMENT_CAP") === "8" && capArg("CC_MO_SETTLEMENT_CAP") === "16" && gm.includes("CC_EXRULE_CC_EX_SETTLEMENT_CAP") && gm.includes("CC_MORULE_CC_MO_SETTLEMENT_CAP"), antiquity: capArg("TRAIT_INITIAL_SETTLEMENT_CAP") };
     const exRules = gm.filter((id) => id.startsWith("CC_EXRULE_")).map((id) => id.slice(10));
-    // Rules that carry on into Modern on purpose: the Economic trackers, and the per-Age steps that Modern adds to.
-    const gdp = (id) => /_GDP$/.test(id) || /^CC_EX_(TRADE_RANGE_|EMBARKED_STRENGTH|GROWTH|WORKER_CAP|TOWN_UPGRADE|FEATURE_PRODUCTION)/.test(id) || /^EX_HANDICAP_.*_WALLS$/.test(id);
+    // Rules that carry on into Modern on purpose: the Economic trackers, the per-Age steps that Modern adds to, and the
+    // one-time free Fleet Commander.
+    const gdp = (id) => /_GDP$/.test(id) || /^CC_EX_(TRADE_RANGE_|EMBARKED_STRENGTH|GROWTH|WORKER_CAP|TOWN_UPGRADE|FEATURE_PRODUCTION|FREE_FLEET_COMMANDER)/.test(id) || /^EX_HANDICAP_.*_WALLS$/.test(id);
     const ending = exRules.filter((id) => !gdp(id)).map((id) => GameInfo.Modifiers.lookup(id));
     const notEnding = ending.filter((m) => m && m.SubjectRequirementSetId !== "CC_REQSET_NOT_IN_MODERN" && !(m.SubjectRequirementSetId || "").startsWith("CC_REQSET_EXRULE_")).map((m) => m.ModifierId + ":" + m.SubjectRequirementSetId);
     r.checks.explorationRulesEndAtModern = { pass: notEnding.length === 0, notEnding };
@@ -340,7 +341,7 @@
     return r;
   };
   // Ocean crossing and Distant Lands (beta feedback, 72-exploration-rules.sql). Live checks use player pid's units and
-  // revealed plots: reveal the map and give the player Cartography (or Shipbuilding mastery for military units) first.
+  // revealed plots: reveal the map and give the player Cartography first.
   // The player a live check reads: the one asked for (or the local player) while alive, else the first living major civ.
   // In an AI autoplay the local player's civ can be conquered (GameContext.localPlayerID is then -1).
   const livePlayer = (pid) => (pid >= 0 && Players.get(pid)?.isAlive ? pid : Players.getAliveMajorIds()[0]);
@@ -350,6 +351,10 @@
     r.checks.distantLandsOpen = { pass: GameInfo.Ages.lookup("AGE_ANTIQUITY")?.NoVictoriesSecondaryHemisphere === false };
     const inv = GameInfo.Modifiers.lookup("AGE_ANTIQUITY_MOD_OCEAN_TERRAIN_INVALID");
     r.checks.oceanRuleEndsAtExploration = { pass: inv?.OwnerRequirementSetId === "CC_REQSET_NOT_IN_EXPLORATION" && !inv?.Permanent };
+    // All land units get deep-water embarkation at Cartography (Civ VI's rule), not at Shipbuilding mastery.
+    const emb = A(GameInfo.ProgressionTreeNodeUnlocks).filter((u) => u.TargetType === "MOD_TECH_OCEAN_TRAVEL_EMBARKED");
+    r.checks.allLandUnitsAtCartography = { pass: emb.length === 1 && emb[0].ProgressionTreeNodeType === "NODE_TECH_EX_CARTOGRAPHY" && Number(emb[0].UnlockDepth) === 1,
+      at: emb.map((u) => u.ProgressionTreeNodeType + ":" + u.UnlockDepth) };
     const p = Players.get(pid), terr = (l) => GameInfo.Terrains.lookup(GameplayMap.getTerrainType(l.x, l.y))?.TerrainType;
     let claims = 0;
     for (let x = 0; x < GameplayMap.getGridWidth(); x++) for (let y = 0; y < GameplayMap.getGridHeight(); y++) {

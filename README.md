@@ -61,7 +61,7 @@ Requires Civilization VII (tested on 1.5.1). No game files are included or chang
 | Age | You enter it by researching any of | What changes for you |
 |---|---|---|
 | Antiquity | (start) | Vanilla Antiquity rules |
-| Exploration | Cartography, Astronomy, Machinery | Crossing the Ocean (civilians and commanders after Cartography, all land units after Shipbuilding mastery), deep-ocean ships, embarkation, settlement cap of at least 8, base yields +10 Gold / +20 Science, Culture and Influence, more resource slots and envoys, longer trade routes, stronger embarked units, leader attribute points; the specialist cap rises as in vanilla Exploration, and Age-scaled bonuses (leader abilities, mementos, attribute nodes) double |
+| Exploration | Cartography, Astronomy, Machinery | Crossing the Ocean for all land units after Cartography, deep-ocean ships, embarkation, settlement cap of at least 8, base yields +10 Gold / +20 Science, Culture and Influence, more resource slots and envoys, longer trade routes, stronger embarked units, leader attribute points; the specialist cap rises as in vanilla Exploration, and Age-scaled bonuses (leader abilities, mementos, attribute nodes) double |
 | Modern | Academics, Steam Engine, Military Science | Settlement cap of at least 16, base yields +15 Gold / +30 Science, Culture and Influence, Modern resource slots and town focuses, longer trade routes, stronger embarked units, more leader attribute points; Modern specialist cap, and Age-scaled bonuses triple |
 
 ### World Age
