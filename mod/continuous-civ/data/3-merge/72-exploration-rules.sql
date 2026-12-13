@@ -216,13 +216,21 @@ UPDATE Modifiers SET SubjectRequirementSetId = 'CC_REQSET_NOT_IN_EXPLORATION', P
 
 -- Antiquity makes Ocean invalid terrain for every unit of every player (AGE_ANTIQUITY_MOD_OCEAN_TERRAIN_INVALID, a
 -- PlayerModifiers row in advanced-start.xml). Vanilla drops it with the Age; here it never ended, so the deep-water
--- embarkation from Cartography (civilians, commanders) and Shipbuilding mastery (all land units) had no effect and
+-- embarkation from Cartography had no effect and
 -- land units could not cross Ocean. It now ends once the player is in Exploration, where vanilla's own rules take
 -- over (naval units: MOD_TECH_OCEAN_TRAVEL above; land units: embarkation from the techs). The condition is on the
 -- owner (the player): the subjects are units, and "player has tech" is only reliable on a player.
 -- Found by beta testers (v0.1.0-beta).
 UPDATE Modifiers SET OwnerRequirementSetId = 'CC_REQSET_NOT_IN_EXPLORATION', Permanent = 0
   WHERE ModifierId = 'AGE_ANTIQUITY_MOD_OCEAN_TERRAIN_INVALID' AND OwnerRequirementSetId IS NULL;
+
+-- Every land unit crosses the Ocean from Cartography, as in Civ VI. Vanilla Civ VII gives civilians and commanders
+-- deep-water embarkation at Cartography but the rest of the land units only at Shipbuilding mastery; players read
+-- that as "my units can't cross the Ocean" (Workshop reports, 0.2.3). The all-units modifier moves to Cartography;
+-- Shipbuilding keeps its Ocean damage and movement protection.
+UPDATE ProgressionTreeNodeUnlocks SET ProgressionTreeNodeType = 'NODE_TECH_EX_CARTOGRAPHY', UnlockDepth = 1
+  WHERE TargetKind = 'KIND_MODIFIER' AND TargetType = 'MOD_TECH_OCEAN_TRAVEL_EMBARKED'
+    AND ProgressionTreeNodeType = 'NODE_TECH_EX_SHIPBUILDING';
 
 -- Distant Lands. While the game Age is Antiquity the engine closes the Distant Lands (land that needs an Ocean
 -- crossing from the player's capital, mostly the other hemisphere) to everyone: land units can't enter or be placed

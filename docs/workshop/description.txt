@@ -15,7 +15,7 @@ What if Civilization VII let you guide your empire through history without ever 
 
 [h2]Personal Ages[/h2]
 [list]
-[*][b]Exploration[/b] starts when you research Cartography, Astronomy or Machinery: crossing the Ocean (civilians and commanders after Cartography, all land units after Shipbuilding mastery), deep-ocean ships, a settlement cap of at least 8, higher base yields, more resource slots and envoys, longer trade routes, stronger embarked units and leader attribute points.
+[*][b]Exploration[/b] starts when you research Cartography, Astronomy or Machinery: crossing the Ocean for all land units after Cartography, deep-ocean ships, a settlement cap of at least 8, higher base yields, more resource slots and envoys, longer trade routes, stronger embarked units and leader attribute points.
 [*][b]Modern[/b] starts when you research Academics, Steam Engine or Military Science: a settlement cap of at least 16, higher base yields, Modern resource slots and town focuses, longer trade routes, stronger embarked units and more attribute points.
 [/list]
 [h2]World Age[/h2]

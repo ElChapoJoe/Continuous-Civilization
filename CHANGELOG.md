@@ -4,6 +4,11 @@ Versions follow `MAJOR.MINOR.PATCH`. The number in brackets is the mod's interna
 
 Saves from one beta version may not load in the next. Start a new game after updating.
 
+## Unreleased
+
+### Changed
+- Every land unit can cross the Ocean once you have Cartography, as in Civ VI. Vanilla Civ VII gives this to civilians and commanders at Cartography but to military units only at the Shipbuilding mastery, which players read as "my units can't cross the Ocean" (reported on the Workshop). Shipbuilding still protects units from Ocean damage and lets them move through Ocean without stopping.
+
 ## 0.2.3-beta (25) - Fleet Commander, Mexico balance, AI town purchases
 
 ### Added
