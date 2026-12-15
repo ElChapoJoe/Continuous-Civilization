@@ -221,8 +221,15 @@ UPDATE Modifiers SET SubjectRequirementSetId = 'CC_REQSET_NOT_IN_EXPLORATION', P
 -- over (naval units: MOD_TECH_OCEAN_TRAVEL above; land units: embarkation from the techs). The condition is on the
 -- owner (the player): the subjects are units, and "player has tech" is only reliable on a player.
 -- Found by beta testers (v0.1.0-beta).
+-- Matched by what the rule does, not by its name: with the Tonga DLC active (in every game, whoever plays), its
+-- data/units.xml deletes the PlayerModifiers row and attaches a copy that spares its Tehina scout,
+-- AGE_ANTIQUITY_MOD_OCEAN_TERRAIN_INVALID_NOT_TEHINA. Matching the base name only left that copy on forever, so nobody
+-- with that DLC could cross the Ocean (Workshop reports, 0.2.3 and 0.2.4).
 UPDATE Modifiers SET OwnerRequirementSetId = 'CC_REQSET_NOT_IN_EXPLORATION', Permanent = 0
-  WHERE ModifierId = 'AGE_ANTIQUITY_MOD_OCEAN_TERRAIN_INVALID' AND OwnerRequirementSetId IS NULL;
+  WHERE OwnerRequirementSetId IS NULL
+    AND ModifierId IN (SELECT ModifierId FROM PlayerModifiers)
+    AND ModifierId IN (SELECT ModifierId FROM ModifierArguments WHERE Name = 'TerrainType' AND Value = 'TERRAIN_OCEAN')
+    AND ModifierId IN (SELECT ModifierId FROM ModifierArguments WHERE Name = 'Valid' AND lower(Value) IN ('false', '0'));
 
 -- Every land unit crosses the Ocean from Cartography, as in Civ VI. Vanilla Civ VII gives civilians and commanders
 -- deep-water embarkation at Cartography but the rest of the land units only at Shipbuilding mastery; players read

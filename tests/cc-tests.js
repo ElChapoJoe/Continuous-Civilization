@@ -349,8 +349,12 @@
     pid = livePlayer(pid);
     const r = { checks: {} };
     r.checks.distantLandsOpen = { pass: GameInfo.Ages.lookup("AGE_ANTIQUITY")?.NoVictoriesSecondaryHemisphere === false };
-    const inv = GameInfo.Modifiers.lookup("AGE_ANTIQUITY_MOD_OCEAN_TERRAIN_INVALID");
-    r.checks.oceanRuleEndsAtExploration = { pass: inv?.OwnerRequirementSetId === "CC_REQSET_NOT_IN_EXPLORATION" && !inv?.Permanent };
+    // Every player-wide "Ocean is invalid terrain" rule must end at Exploration, whatever its name: the Tonga DLC swaps
+    // the base rule for its own copy (..._NOT_TEHINA).
+    const argIs = (id, name, re) => A(GameInfo.ModifierArguments).some((a) => a.ModifierId === id && a.Name === name && re.test(String(a.Value)));
+    const oceanOff = A(GameInfo.PlayerModifiers).map((m) => m.ModifierId).filter((id) => argIs(id, "TerrainType", /^TERRAIN_OCEAN$/) && argIs(id, "Valid", /^(false|0)$/i));
+    const notEnding = oceanOff.filter((id) => { const m = GameInfo.Modifiers.lookup(id); return m?.OwnerRequirementSetId !== "CC_REQSET_NOT_IN_EXPLORATION" || m?.Permanent; });
+    r.checks.oceanRuleEndsAtExploration = { pass: oceanOff.length > 0 && notEnding.length === 0, rules: oceanOff, notEnding };
     // All land units get deep-water embarkation at Cartography (Civ VI's rule), not at Shipbuilding mastery.
     const emb = A(GameInfo.ProgressionTreeNodeUnlocks).filter((u) => u.TargetType === "MOD_TECH_OCEAN_TRAVEL_EMBARKED");
     r.checks.allLandUnitsAtCartography = { pass: emb.length === 1 && emb[0].ProgressionTreeNodeType === "NODE_TECH_EX_CARTOGRAPHY" && Number(emb[0].UnlockDepth) === 1,
