@@ -4,7 +4,7 @@ Versions follow `MAJOR.MINOR.PATCH`. The number in brackets is the mod's interna
 
 Saves from one beta version may not load in the next. Start a new game after updating.
 
-## Unreleased
+## 0.2.5-beta (27) - Ocean crossing with the Tonga DLC
 
 ### Fixed
 - Units could never cross the Ocean for players with the Tonga DLC active, whatever they researched (reported on the Workshop). That DLC replaces Antiquity's "no entering Ocean" rule with a renamed copy in every game, even when nobody plays Tonga, and the mod only ended the original. It now ends any such rule when a player reaches Exploration.

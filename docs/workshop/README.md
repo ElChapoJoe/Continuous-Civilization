@@ -19,6 +19,7 @@ Workshop item: [https://steamcommunity.com/sharedfiles/filedetails/?id=383877774
 | Change note (0.2.2) | `0.2.2-beta: Fleet, Squadron and Carrier Commanders can be built again; the Economic victory target now follows the game speed (16,000 on Standard, 24,000 on Epic); a new-Age banner when you reach your own Exploration or Modern. Start a new game. Full list: github.com/ElChapoJoe/Continuous-Civilization/blob/main/CHANGELOG.md` |
 | Change note (0.2.3) | `0.2.3-beta: every civilization gets a free Fleet Commander on entering its Exploration (the AI never built its own); Mexico's Revolución no longer stacks its Happiness bonus from all three Ages; AI towns can't buy later-Age buildings early; the nine remaining civilization-pack wonders (Globe Theatre, Himeji Castle, Hwaseong and others). Start a new game. Full list: github.com/ElChapoJoe/Continuous-Civilization/blob/main/CHANGELOG.md` |
 | Change note (0.2.4) | `0.2.4-beta: every land unit can now cross the Ocean once you have Cartography (military units used to need the Shipbuilding mastery). Start a new game. Full list: github.com/ElChapoJoe/Continuous-Civilization/blob/main/CHANGELOG.md` |
+| Change note (0.2.5) | `0.2.5-beta: fixed units never being able to cross the Ocean when the Tonga DLC is active. Start a new game. Full list: github.com/ElChapoJoe/Continuous-Civilization/blob/main/CHANGELOG.md` |
 
 ## First upload
 1. In Steam, open **Library**, switch the filter to **Tools**, and install **Sid Meier's Civilization VII Development Tools**.
